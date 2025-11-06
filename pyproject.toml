@@ -1,0 +1,30 @@
+[project]
+name = "dspipe"
+version = "0.0.1"
+description = "Animation Pipeline Framework"
+authors = [
+    {name = "sowwic"}
+]
+license = {text = "GNU"}
+readme = "README.md"
+requires-python = ">=3.12"
+packages = [
+    {include = "dspipe"},
+]
+dependencies = [
+    "pyopengl (>=3.1.10,<4.0.0)",
+    "pyqt6 (>=6.10.0,<7.0.0)"
+]
+
+[dependency-groups]
+dev = [
+    "pytest (>=8.4.2,<9.0.0)",
+    "pytest-cov (>=7.0.0,<8.0.0)",
+    "flake8 (>=7.3.0,<8.0.0)",
+    "mypy (>=1.18.2,<2.0.0)",
+]
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
