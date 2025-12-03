@@ -1,0 +1,3 @@
+{
+    "nice_name": "{{ cookiecutter.project_name }}"
+}

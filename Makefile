@@ -41,6 +41,8 @@ format:
 	@poetry run ruff format src tests
 
 pytest:
+	$(call banner, Cleaning pytest output dir...)
+	@rm -rf $(TEST_OUTPUT_DIR)
 	$(call banner, Running pytest...)
 	@poetry run pytest tests
 
