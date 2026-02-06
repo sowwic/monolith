@@ -1,3 +1,4 @@
 {
-    "nice_name": "{{ cookiecutter.project_name }}"
+    "nice_name": "{{ cookiecutter.project_name }}",
+    "tags": {}
 }
