@@ -1,5 +1,10 @@
 import pathlib
 import pytest
+from collections.abc import Generator
+from dspipe.api.v1 import Project
+
+TEST_PROJECT_NICE_NAME = "Test Project"
+TEST_PROJECT_NAME = "test_project"
 
 
 @pytest.fixture(scope="session")
@@ -13,3 +18,9 @@ def output_dir() -> pathlib.Path:
     out_dir = pathlib.Path.cwd() / ".test_output"
     out_dir.mkdir(exist_ok=True)
     return out_dir
+
+
+@pytest.fixture(scope="module")
+def project(output_dir: pathlib.Path) -> Generator:
+    project_instance = Project.create(name=TEST_PROJECT_NAME, parent_path=output_dir)
+    yield project_instance
