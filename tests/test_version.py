@@ -1,4 +1,4 @@
-from dspipe import version
+from monolith import version
 
 
 def test_version_file_exists():

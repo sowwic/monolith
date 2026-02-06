@@ -4,7 +4,7 @@ from .constants import APP_DATA_DIR, DEBUG
 
 
 class PipeLogger(logging.Logger):
-    LOG_FILE_PATH = str(APP_DATA_DIR / "dspipe.log")
+    LOG_FILE_PATH = str(APP_DATA_DIR / "monolith.log")
     FILE_LEVEL = logging.WARNING
     STD_OUT_FORMAT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"
     FILE_FORMAT = "%(asctime)s [%(levelname)s] %(name)s: %(message)s"

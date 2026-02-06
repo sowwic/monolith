@@ -2,7 +2,7 @@ import os
 import platformdirs
 import pathlib
 
-APPLICATION_TITLE = "dspipe"
+APPLICATION_TITLE = "monolith"
 ORGANIZATION_NAME = "sowwic"
 
 DEBUG = int(os.getenv("HAZBIN_DEBUG", 0))
