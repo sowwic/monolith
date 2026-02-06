@@ -1,7 +1,7 @@
 import pathlib
 import pytest
 from collections.abc import Generator
-from dspipe.api.v1 import Project
+from monolith.api.v1 import Project
 
 TEST_PROJECT_NICE_NAME = "Test Project"
 TEST_PROJECT_NAME = "test_project"

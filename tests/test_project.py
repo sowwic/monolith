@@ -1,4 +1,4 @@
-from dspipe.api.v1 import Project
+from monolith.api.v1 import Project
 
 
 def test_project_template_path():

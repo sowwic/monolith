@@ -1,6 +1,6 @@
 SHELL := /bin/bash
 
-APP_NAME = dspipe
+APP_NAME = monolith
 DIST_DIR = dist
 BUILD_DIR = build
 TEST_OUTPUT_DIR = .test_output

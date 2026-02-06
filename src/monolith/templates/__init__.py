@@ -1,4 +1,4 @@
 import logging
-from dspipe.core.pipe_logger import PipeLogger
+from monolith.core.pipe_logger import PipeLogger
 
 logging.setLoggerClass(PipeLogger)
