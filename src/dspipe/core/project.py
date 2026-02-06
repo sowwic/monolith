@@ -11,7 +11,7 @@ class Project:
     TEMPLATE_PATH = pathlib.Path(cookiecutter_templates.__file__).parent / "project"
 
     ASSETS_DIR_NAME = "Assets"
-    SHOTS_DIR_NAME = "Assets"
+    SHOTS_DIR_NAME = "Shots"
     METADATA_FILE_NAME = "metadata.json"
 
     def __init__(self, path: pathlib.Path):
@@ -55,4 +55,4 @@ class Project:
 
     @property
     def shots_dir(self) -> pathlib.Path:
-        return self.path / self.ASSETS_DIR_NAME
+        return self.path / self.SHOTS_DIR_NAME
