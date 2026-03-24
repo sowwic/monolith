@@ -79,7 +79,7 @@ mkdocs:  ## Run MkDocs development server
 	$(call banner, Building MkDocs documentation...)
 	@uv run mkdocs serve
 .PHONY: check
-check: lint pytest. ## Run all checks (linting and testing)
+check: lint pytest ## Run all checks (linting and testing)
 
 build: qrc ## Build the application and QRCusing uv
 	$(call banner, Building $(APP_NAME)...)
