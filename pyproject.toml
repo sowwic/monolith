@@ -7,42 +7,39 @@ authors = [
 ]
 license = {text = "MIT"}
 readme = "README.md"
-requires-python = "==3.14.3"
-packages = [
-    {include = "monolith", from="src"},
-]
+requires-python = ">=3.14"
 dependencies = [
-    "pyqt6 (>=6.10.0,<7.0.0)",
-    "cookiecutter (>=2.6.0,<3.0.0)",
-    "platformdirs (>=4.5.0,<5.0.0)",
-    "pyside6>=6.10.2",
-    "numpy>=2.4.3",
-    "sqlmodel>=0.0.37",
-    "alembic>=1.18.4",
-    "pydantic-settings>=2.13.1",
-    "psycopg2-binary>=2.9.11",
-    "asyncpg>=0.31.0",
+    "pyside6",
+    "cookiecutter",
+    "platformdirs",
+    "numpy",
+    "sqlmodel",
+    "alembic",
+    "pydantic-settings",
+    "asyncpg",
+    "psycopg2-binary",
 ]
-
 
 [build-system]
-requires = ["uv_build>=0.10.6,<0.11.0"]
+requires = ["uv_build>=0.10.6"]
 build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "monolith"
 
 [dependency-groups]
 dev = [
-    "pytest (>=9.0.1,<10.0.0)",
-    "pytest-cov (>=7.0.0,<8.0.0)",
-    "pytest-mock (>=3.15.1,<4.0.0)",
-    "pytest-qt (>=4.5.0,<5.0.0)",
-    
-    "mkdocs (>=1.6.1,<2.0.0)",
-    "mkdocs-material (>=9.7.0,<10.0.0)",
-    "mkdocstrings[python] (>=1.0.0,<2.0.0)",
-    "mkdocs-autorefs (>=1.4.3,<2.0.0)",
-    "mkdocs-autoapi (>=0.4.1,<0.5.0)",
-    "ruff (>=0.14.5,<0.15.0)",
-    
+    "pytest",
+    "pytest-cov",
+    "pytest-mock",
+    "pytest-qt",
+    "mkdocs",
+    "mkdocs-material",
+    "mkdocstrings[python]",
+    "mkdocs-autorefs",
+    "mkdocs-autoapi",
+    "ruff",
+    "debugpy",
 ]
 
 [tool.ruff]
@@ -66,3 +63,10 @@ lint.ignore = [
 addopts = "--cov=monolith --cov-report=term-missing"
 log_cli = true
 log_cli_level = "ERROR"
+
+[tool.ty.rules]
+unresolved-attribute="ignore"
+invalid-argument-type="ignore"
+invalid-assignment="ignore"
+invalid-return-type="ignore"
+invalid-method-override="ignore"

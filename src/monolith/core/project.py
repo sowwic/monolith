@@ -18,7 +18,7 @@ class Project:
         self._path: pathlib.Path = path
 
     @classmethod
-    def create(cls, name: str, parent_path: pathlib.Path, override=False) -> "Project":
+    def create(cls, name: str, parent_path: pathlib.Path, override=False) -> Project:
         project = cls(path=parent_path / name)
         cookiecutter(
             template=cls.TEMPLATE_PATH.as_posix(),

@@ -1,5 +1,5 @@
-site_name: monolith Documentation
-site_description: Documentation for monolith.
+site_name: Monolith Documentation
+site_description: Documentation for Monolith.
 site_author: Dima Shevchenko
 theme:
   name: material
