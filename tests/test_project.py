@@ -1,8 +1,8 @@
 from monolith.api.v1 import Project
 
 
-def test_project_template_path():
-    assert Project.TEMPLATE_PATH.is_dir(), "Project template path does not exist"
+def test_project_template_src():
+    assert Project.template_src(), "Project template source is empty"
 
 
 def test_project_creation(project: Project):
@@ -26,3 +26,12 @@ def test_project_has_assets_dir(project: Project):
 
 def test_project_has_shots_dir(project: Project):
     assert project.shots_dir.is_dir(), "Project shots directory does not exist"
+
+
+def test_project_is_git_repo_with_answers(project: Project):
+    assert (project.path / ".git").is_dir()
+    assert (project.path / ".copier-answers.yml").is_file()
+
+
+def test_project_update(project: Project):
+    project.update()

@@ -1,33 +1,61 @@
 import logging
 import json
+import os
 import pathlib
-from cookiecutter.main import cookiecutter
-from ..templates import cookiecutter_templates
+import subprocess
+import copier
 
 LOGGER = logging.getLogger(__name__)
 
 
 class Project:
-    TEMPLATE_PATH = pathlib.Path(cookiecutter_templates.__file__).parent / "project"
+    # Copier template repo. Override with the MONOLITH_PROJECT_TEMPLATE env variable
+    # (e.g. a local clone path) when developing the template.
+    DEFAULT_TEMPLATE_SRC = "gh:sowwic/copier-monolith-project"
+    TEMPLATE_ENV_VAR = "MONOLITH_PROJECT_TEMPLATE"
 
     ASSETS_DIR_NAME = "Assets"
     SHOTS_DIR_NAME = "Shots"
     METADATA_FILE_NAME = "metadata.json"
 
     def __init__(self, path: pathlib.Path):
-        self._path: pathlib.Path = path
+        self._path: pathlib.Path = pathlib.Path(path).resolve()
 
     @classmethod
     def create(cls, name: str, parent_path: pathlib.Path, override=False) -> Project:
         project = cls(path=parent_path / name)
-        cookiecutter(
-            template=cls.TEMPLATE_PATH.as_posix(),
-            no_input=True,
-            extra_context=project.cookiecutter_context_data,
-            output_dir=project.path.parent,
-            overwrite_if_exists=override,
+        copier.run_copy(
+            src_path=cls.template_src(),
+            dst_path=project.path,
+            data=project.template_data,
+            defaults=True,
+            overwrite=override,
+            unsafe=True,
+            quiet=True,
         )
+        # copier update needs a git repo with a clean tree
+        project.git("init", "-q")
+        project.git("add", "-A")
+        project.git("commit", "-q", "-m", "Create project from template")
         return project
+
+    @classmethod
+    def template_src(cls) -> str:
+        return os.environ.get(cls.TEMPLATE_ENV_VAR) or cls.DEFAULT_TEMPLATE_SRC
+
+    def git(self, *args: str) -> None:
+        subprocess.run(["git", "-C", str(self.path), *args], check=True)
+
+    def update(self) -> None:
+        """Bring an existing project up to date with the current template."""
+        copier.run_update(
+            dst_path=self.path,
+            defaults=True,
+            overwrite=True,
+            unsafe=True,
+            quiet=True,
+            skip_answered=True,
+        )
 
     @property
     def name(self) -> str:
@@ -38,7 +66,7 @@ class Project:
         return self._path
 
     @property
-    def cookiecutter_context_data(self) -> dict:
+    def template_data(self) -> dict:
         return {"project_name": self.name}
 
     @property
